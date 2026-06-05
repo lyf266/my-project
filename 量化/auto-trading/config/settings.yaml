@@ -1,0 +1,78 @@
+# ============================================================
+# A股自动化交易系统 - 全局配置
+# ============================================================
+
+account:
+  initial_capital: 1000000       # 初始资金 100万
+  max_position_pct: 0.80         # 最大总仓位 80%
+  min_cash_pct: 0.20             # 最小现金比例 20%
+  max_single_position: 0.30      # 单只标的最大仓位 30%
+  max_holdings: 4                # 最大同时持仓数
+
+risk:
+  single_stop_loss: -0.05        # 单笔止损 -5%
+  single_take_profit_box: 0.08   # 箱体策略止盈 +8%
+  single_take_profit_trend: 0.15 # 趋势策略止盈 +15%
+  trailing_stop_trigger: 0.05    # 移动止盈触发线（盈利超5%后启动）
+  max_drawdown_warning: 0.20     # 总账户回撤警告线 20%
+  max_drawdown_halt: 0.30        # 总账户回撤停机线 30%
+  kelly_fraction: 0.5            # 半凯利（0.5 = 凯利结果的一半）
+
+scan:
+  intra_interval_min: 15         # 盘中扫描间隔（分钟）
+  watchlist:
+    - code: "512480"
+      name: "半导体ETF"
+      strategy: "box_trend"      # 箱体+趋势混合
+      box_period: 20             # 箱体计算周期（日）
+    - code: "588000"
+      name: "科创50ETF"
+      strategy: "box_trend"
+      box_period: 20
+    - code: "512880"
+      name: "证券ETF"
+      strategy: "box"            # 纯箱体策略
+      box_period: 15
+    - code: "512660"
+      name: "军工ETF"
+      strategy: "event_box"      # 事件驱动+箱体
+      box_period: 20
+    - code: "512010"
+      name: "医药ETF"
+      strategy: "box"
+      box_period: 20
+    - code: "515790"
+      name: "光伏ETF"
+      strategy: "box_trend"
+      box_period: 20
+    - code: "515030"
+      name: "新能源车ETF"
+      strategy: "box_trend"
+      box_period: 20
+
+indicators:
+  rsi_period: 14
+  rsi_oversold: 30
+  rsi_overbought: 70
+  boll_period: 20
+  boll_std: 2.0
+  ma_short: 5
+  ma_mid: 20
+  ma_long: 60
+  volume_ma: 20                 # 成交量均线周期
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+
+schedule:
+  market_open: "09:30"
+  market_close: "15:00"
+  pre_market_scan: "09:15"      # 盘前扫描
+  post_market_review: "15:15"   # 收盘后复盘
+  timezone: "Asia/Shanghai"
+
+logging:
+  level: "INFO"
+  file: "logs/trading.log"
+  max_size_mb: 50
+  backup_count: 5
